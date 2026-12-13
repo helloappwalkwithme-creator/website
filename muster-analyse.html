@@ -122,6 +122,8 @@
         .review-card .rc-text { font-size: 14.5px; line-height: 1.55; }
         .review-card .rc-name { font-size: 13px; color: var(--muted); margin-top: 9px; font-weight: 600; }
     </style>
+<link rel="stylesheet" href="/consent.css">
+<script src="/consent.js"></script>
 </head>
 <body>
     <div class="progress-track" id="progressContainer"><div class="progress-bar" id="progressBar"></div></div>
@@ -266,8 +268,8 @@
     <div class="backbar" id="bottomBar"><div class="inner"><button class="btn btn-ghost" onclick="goBack()">&larr; Zur&uuml;ck</button></div></div>
 
     <footer class="foot">
-        <a href="impressum.html">Impressum</a>&middot;<a href="datenschutz.html">Datenschutz</a>&middot;<a href="agb.html">AGB</a>
-    </footer>
+        <a href="impressum.html">Impressum</a>&middot;<a href="datenschutz.html">Datenschutz</a>&middot;<a href="agb.html">AGB</a> | <a href="/cookie">Cookies</a> | <button type="button" class="smh-consent-open">Cookie-Einstellungen</button>
+</footer>
 
     <script>
         const SUPABASE_URL = 'https://jztwnumtwihomgxwlwor.supabase.co';
