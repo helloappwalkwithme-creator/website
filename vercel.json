@@ -41,7 +41,19 @@
     { "source": "/kreis/ruhe", "destination": "/clear-state/ruhe", "permanent": true },
     { "source": "/kreis/satz", "destination": "/clear-state/satz", "permanent": true },
     { "source": "/kreis/werte", "destination": "/clear-state/werte", "permanent": true },
-    { "source": "/kreis/wofuer", "destination": "/clear-state/wofuer", "permanent": true }
+    { "source": "/kreis/wofuer", "destination": "/clear-state/wofuer", "permanent": true },
+    { "source": "/privacy", "destination": "/datenschutz", "permanent": true },
+    { "source": "/privacy.html", "destination": "/datenschutz", "permanent": true },
+    { "source": "/privacidad", "destination": "/datenschutz", "permanent": true },
+    { "source": "/privacidad.html", "destination": "/datenschutz", "permanent": true },
+    { "source": "/terms", "destination": "/agb", "permanent": true },
+    { "source": "/terms.html", "destination": "/agb", "permanent": true },
+    { "source": "/terminos", "destination": "/agb", "permanent": true },
+    { "source": "/terminos.html", "destination": "/agb", "permanent": true },
+    { "source": "/cookie-policy", "destination": "/cookie", "permanent": true },
+    { "source": "/cookie-policy.html", "destination": "/cookie", "permanent": true },
+    { "source": "/cookies-es", "destination": "/cookie", "permanent": true },
+    { "source": "/cookies-es.html", "destination": "/cookie", "permanent": true }
 
   ],
   "headers": [
