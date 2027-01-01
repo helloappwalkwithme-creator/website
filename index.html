@@ -75,6 +75,15 @@
     </div>
   </section>
 
+  <section class="sec sec--paper sec--tight" id="emotionsraeume-home">
+    <div class="wrap" style="max-width:760px">
+      <span class="eyebrow">Typ-Test</span>
+      <h2 style="margin-bottom:12px" id="home-er-headline">Welcher Mann bist du, wenn es eng wird?</h2>
+      <p id="home-er-subline">Verantwortung übernehmen, ohne dich selbst zu verlieren. Der Test zeigt, wie du unter Druck tickst.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="/emotionsraeume">Test starten</a></div>
+    </div>
+  </section>
+
   <section class="sec sec--paper">
     <div class="wrap proofbar">
       <p>Ich war leicht reizbar, bei meiner Freundin nicht wirklich da und bin nachts gestresst aufgewacht. Rausgekommen bin ich mit einem einfachen System. Es braucht 5 Minuten am Tag.</p>
@@ -347,7 +356,17 @@
     <p class="ftr__fine">Das hier ersetzt keinen Arzt. Es geht um dein Verhalten im Alltag.</p>
   </div>
 </footer>
+<script src="emotionsraeume/config.js"></script>
 <script src="site.js"></script>
+<script>
+(function () {
+  var copy = window.EMOTIONSRAEUME_COPY || {};
+  var h = document.getElementById("home-er-headline");
+  var s = document.getElementById("home-er-subline");
+  if (h && copy.headline) h.textContent = copy.headline;
+  if (s && copy.subline) s.textContent = copy.subline;
+})();
+</script>
 <script src="notify.js"></script>
 <script src="session-form.js"></script>
 </body>
