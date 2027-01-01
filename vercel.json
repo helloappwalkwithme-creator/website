@@ -34,6 +34,7 @@
       "destination": "/nacht?via=nacht&utm_source=direkt&utm_medium=kurzlink&utm_campaign=nacht",
       "permanent": false
     },
+    { "source": "/raeume", "destination": "/emotionsraeume", "permanent": true },
     { "source": "/kreis", "destination": "/clear-state", "permanent": true },
     { "source": "/kreis/verhalten", "destination": "/clear-state/verhalten", "permanent": true },
     { "source": "/kreis/gefuehle", "destination": "/clear-state/gefuehle", "permanent": true },
