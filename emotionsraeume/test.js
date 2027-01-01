@@ -1,31 +1,10 @@
-/* Emotionsräume-Test. Rechnung im Browser. Lead und Mail erst nach dem E-Mail-Tor. */
+/* Typ-Test. Rechnung im Browser. Lead und Mail erst nach dem E-Mail-Tor. */
 (function (factory) {
   var api = factory();
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document !== "undefined" && api.boot) api.boot();
 })(function () {
   "use strict";
-
-  var SKALA = [
-    { wert: 0, text: "Trifft nicht zu", stufe: 1 },
-    { wert: 1, text: "Eher nicht", stufe: 2 },
-    { wert: 2, text: "Teils, teils", stufe: 3 },
-    { wert: 3, text: "Eher schon", stufe: 4 },
-    { wert: 4, text: "Trifft zu", stufe: 5 }
-  ];
-
-  var LAGE = {
-    id: "lage",
-    art: "lage",
-    frage: "Was ist gerade bei dir los?",
-    antworten: [
-      { wert: "trennung", text: "Sie ist weg oder die Beziehung ist am Ende" },
-      { wert: "job", text: "Der Job ist weg oder steht auf der Kippe" },
-      { wert: "leer", text: "Ich funktioniere noch, innen ist es leer" },
-      { wert: "familie", text: "Familie oder Freunde ziehen sich zurück" },
-      { wert: "unklar", text: "Schwer zu sagen, aber so geht es nicht weiter" }
-    ]
-  };
 
   var ROOMS = [
     {
@@ -140,72 +119,165 @@
     }
   ];
 
-  /* 22 Fragen, zwei je Raum. reverse: Zustimmung heißt mehr Raum. */
+
+  var TYPEN = [
+    {
+      id: "macher",
+      name: "Der Macher",
+      lead: "Wenn es eng wird, gehst du in die Leistung. Stillstand hältst du schlecht aus.",
+      basis: "Dieser Typ basiert auf Überkompensation in der Schematherapie nach Jeffrey Young und auf der verdeckten Depression bei Männern nach Terry Real. Druck wird über Leistung und Funktionieren gehalten.",
+      kompensation: "Du hältst den Druck über Arbeit, Tempo und Funktionieren.",
+      umfeld: "Die anderen sehen dich liefern. Dich selbst sehen sie selten.",
+      raeume: ["trauer", "fuermich", "freude"]
+    },
+    {
+      id: "kaempfer",
+      name: "Der Kämpfer",
+      lead: "Wenn es eng wird, gehst du in Kontrolle und Gegenwehr. Nachgeben fühlt sich nach Verlust an.",
+      basis: "Dieser Typ basiert auf Überkompensation nach Jeffrey Young und auf Wut als Abwehr nach Terry Real. Ärger und Kontrolle halten Angst und Trauer klein.",
+      kompensation: "Du hältst den Druck über Ärger, Härte und Kontrolle.",
+      umfeld: "Die anderen spüren die Schärfe. Die Unsicherheit darunter sehen sie kaum.",
+      raeume: ["trauer", "angst", "verletzlichkeit"]
+    },
+    {
+      id: "rueckzieher",
+      name: "Der Rückzieher",
+      lead: "Wenn es eng wird, gehst du raus. Abstand fühlt sich sicherer an als Nähe.",
+      basis: "Dieser Typ basiert auf Vermeidung in der Schematherapie nach Jeffrey Young und auf dem vermeidenden Bindungsmuster. Nähe und Bedarf bleiben auf Abstand.",
+      kompensation: "Du hältst den Druck über Rückzug. Nach außen wirkst du ruhig, innen bist du weg.",
+      umfeld: "Die anderen erleben dich als abwesend, auch wenn du im Raum bist.",
+      raeume: ["verletzlichkeit", "liebe", "trauer"]
+    },
+    {
+      id: "anpasser",
+      name: "Der Anpasser",
+      lead: "Wenn es eng wird, gibst du nach. Hauptsache, du wirst gebraucht und der Frieden hält.",
+      basis: "Dieser Typ basiert auf Unterwerfung nach Jeffrey Young und auf dem Nice-Guy-Muster nach Robert Glover. Du gibst nach, damit du gemocht wirst, und schluckst den Ärger.",
+      kompensation: "Du hältst den Druck, indem du dich anpasst und den Ärger schluckst.",
+      umfeld: "Die anderen sehen den netten Mann. Den Groll dahinter sehen sie oft erst spät.",
+      raeume: ["aerger", "fuermich", "selbstwert"]
+    }
+  ];
+
   var FRAGEN = [
-    { raum: "trauer", reverse: false, text: "Seit es gekippt ist, funktioniere ich weiter." },
-    { raum: "verletzlichkeit", reverse: false, text: "Ich sage kaum, wenn ich jemanden brauche." },
-    { raum: "aerger", reverse: false, text: "Zuhause war ich oft gereizt, ohne zu sagen, was los ist." },
-    { raum: "fuermich", reverse: false, text: "Die Arbeit kam lange vor allem anderen." },
-    { raum: "liebe", reverse: false, text: "Ich war oft da und innerlich trotzdem weg." },
-    { raum: "scham", reverse: false, text: "Wenn etwas schiefgeht, will ich im Boden versinken." },
-    { raum: "angst", reverse: false, text: "Unsicherheit überspiele ich mit Kontrolle oder Härte." },
-    { raum: "freude", reverse: false, text: "Ich bremse mich, wenn ich mich freuen könnte." },
-    { raum: "selbstwert", reverse: false, text: "Was ich gut kann, rede ich klein." },
-    { raum: "schuld", reverse: false, text: "Wenn etwas kippt, suche ich zuerst die Schuld bei anderen." },
-    { raum: "neid", reverse: false, text: "Wenn andere etwas haben, tue ich so, als wäre es mir egal." },
-    { raum: "trauer", reverse: true, text: "Ich lasse zu, dass Schmerz und Abschied wehtun." },
-    { raum: "verletzlichkeit", reverse: true, text: "Ich kann sagen, dass ich Halt brauche." },
-    { raum: "aerger", reverse: true, text: "Ich kann ruhig sagen, wenn eine Grenze überschritten ist." },
-    { raum: "fuermich", reverse: true, text: "Ich halte mir Zeit, auch wenn andere etwas wollen." },
-    { raum: "liebe", reverse: true, text: "Ich kann Nähe annehmen, ohne mich aufzugeben." },
-    { raum: "scham", reverse: true, text: "Ich kann einen Fehler zugeben, ohne mich abzuwerten." },
-    { raum: "angst", reverse: true, text: "Ich merke Angst und lasse sie da sein." },
-    { raum: "freude", reverse: true, text: "Ich kann mich freuen, ohne es kleinzureden." },
-    { raum: "selbstwert", reverse: true, text: "Ich darf anerkennen, was ich kann." },
-    { raum: "schuld", reverse: true, text: "Ich kann meinen Teil sehen, ohne mich zu hassen." },
-    { raum: "neid", reverse: true, text: "Ich merke Neid und frage, welcher Wunsch dahinter sitzt." }
+    { raum: "fuermich", text: "Der Druck steigt. Was machst du als Erstes?", optionen: [
+      { typ: "macher", offen: 2, text: "Ich ziehe die Arbeit an und mache weiter." },
+      { typ: "kaempfer", offen: 3, text: "Ich übernehme das Steuer und sage, wie es läuft." },
+      { typ: "rueckzieher", offen: 2, text: "Ich ziehe mich zurück und will meine Ruhe." },
+      { typ: "anpasser", offen: 2, text: "Ich schaue, was die anderen brauchen, und springe ein." }
+    ]},
+    { raum: "aerger", text: "Deine Partnerin macht dir Vorwürfe. Was passiert bei dir?", optionen: [
+      { typ: "macher", offen: 4, text: "Ich erkläre sachlich, was ich schon alles getan habe." },
+      { typ: "kaempfer", offen: 8, text: "Ich gehe dagegen und mache klar, wo sie falsch liegt." },
+      { typ: "rueckzieher", offen: 3, text: "Ich werde still und gehe aus dem Raum." },
+      { typ: "anpasser", offen: 2, text: "Ich gebe nach, damit wieder Ruhe ist." }
+    ]},
+    { raum: "trauer", text: "Etwas ist weg. Job, Beziehung oder Halt. Was tust du?", optionen: [
+      { typ: "macher", offen: 2, text: "Ich funktioniere weiter. Trauern bringt nichts." },
+      { typ: "kaempfer", offen: 3, text: "Ich werde hart und suche, wer schuld ist." },
+      { typ: "rueckzieher", offen: 2, text: "Ich mache dicht und rede mit niemandem darüber." },
+      { typ: "anpasser", offen: 4, text: "Ich kümmere mich um die anderen und stelle mich hinten an." }
+    ]},
+    { raum: "verletzlichkeit", text: "Du brauchst gerade Halt. Was machst du?", optionen: [
+      { typ: "macher", offen: 3, text: "Ich beiße die Zähne zusammen und ziehe durch." },
+      { typ: "kaempfer", offen: 3, text: "Ich zeige keine Schwäche. Das nutzt sonst jemand aus." },
+      { typ: "rueckzieher", offen: 1, text: "Ich sage nichts und komme allein klar." },
+      { typ: "anpasser", offen: 3, text: "Ich frage nicht. Ich will niemandem zur Last fallen." }
+    ]},
+    { raum: "angst", text: "Du merkst, dass etwas kippen könnte. Was machst du?", optionen: [
+      { typ: "macher", offen: 4, text: "Ich arbeite mehr, damit nichts liegen bleibt." },
+      { typ: "kaempfer", offen: 2, text: "Ich kontrolliere alles, was ich greifen kann." },
+      { typ: "rueckzieher", offen: 3, text: "Ich gehe dem Thema aus dem Weg." },
+      { typ: "anpasser", offen: 4, text: "Ich mache es allen recht, damit nichts eskaliert." }
+    ]},
+    { raum: "scham", text: "Ein Fehler ist passiert, und andere sehen ihn. Was machst du?", optionen: [
+      { typ: "macher", offen: 3, text: "Ich arbeite ihn weg, bevor jemand lange darüber redet." },
+      { typ: "kaempfer", offen: 3, text: "Ich gehe in die Gegenwehr." },
+      { typ: "rueckzieher", offen: 2, text: "Ich ziehe mich zurück und will nicht darüber sprechen." },
+      { typ: "anpasser", offen: 3, text: "Ich entschuldige mich schnell und mache es wieder gut." }
+    ]},
+    { raum: "liebe", text: "Jemand will wissen, wie es dir geht. Was passiert?", optionen: [
+      { typ: "macher", offen: 4, text: "Ich sage, es geht schon, und wechsle zum nächsten Punkt." },
+      { typ: "kaempfer", offen: 4, text: "Ich werde knapp. Das geht niemanden etwas an." },
+      { typ: "rueckzieher", offen: 1, text: "Ich mache zu und halte Abstand." },
+      { typ: "anpasser", offen: 5, text: "Ich frage zurück, wie es dem anderen geht." }
+    ]},
+    { raum: "aerger", text: "Du bist wütend, sagst es aber nicht. Was kommt danach?", optionen: [
+      { typ: "macher", offen: 4, text: "Ich schlucke es und arbeite weiter." },
+      { typ: "kaempfer", offen: 7, text: "Später kommt es scharf raus." },
+      { typ: "rueckzieher", offen: 3, text: "Ich werde kühl und bin kaum noch ansprechbar." },
+      { typ: "anpasser", offen: 2, text: "Ich bleibe nett, und der Groll bleibt sitzen." }
+    ]},
+    { raum: "selbstwert", text: "Du hast etwas geschafft. Was machst du damit?", optionen: [
+      { typ: "macher", offen: 4, text: "Ich hake es ab und nehme mir das Nächste vor." },
+      { typ: "kaempfer", offen: 5, text: "Ich sorge dafür, dass es auch gesehen wird." },
+      { typ: "rueckzieher", offen: 4, text: "Ich mache kein Aufheben darum." },
+      { typ: "anpasser", offen: 3, text: "Ich rede es klein, damit niemand sich schlecht fühlt." }
+    ]},
+    { raum: "neid", text: "Ein anderer bekommt die Anerkennung. Was machst du?", optionen: [
+      { typ: "macher", offen: 4, text: "Ich lege nach und arbeite härter." },
+      { typ: "kaempfer", offen: 3, text: "Ich mache klar, dass die Bewertung falsch ist." },
+      { typ: "rueckzieher", offen: 3, text: "Ich tue so, als wäre es mir egal." },
+      { typ: "anpasser", offen: 4, text: "Ich gratuliere und behalte den Stich für mich." }
+    ]},
+    { raum: "freude", text: "Ein guter Moment ist da. Was machst du?", optionen: [
+      { typ: "macher", offen: 3, text: "Ich bin schon beim nächsten Punkt." },
+      { typ: "kaempfer", offen: 4, text: "Ich bleibe wachsam. Zu früh freuen ist gefährlich." },
+      { typ: "rueckzieher", offen: 3, text: "Ich halte mich raus und bleibe für mich." },
+      { typ: "anpasser", offen: 4, text: "Ich sorge dafür, dass es den anderen gut geht." }
+    ]},
+    { raum: "schuld", text: "Etwas ist schiefgelaufen, und du hattest Anteil. Was machst du?", optionen: [
+      { typ: "macher", offen: 4, text: "Ich arbeite es weg und rede wenig darüber." },
+      { typ: "kaempfer", offen: 3, text: "Ich zeige zuerst, was die anderen falsch gemacht haben." },
+      { typ: "rueckzieher", offen: 2, text: "Ich gehe dem Gespräch aus dem Weg." },
+      { typ: "anpasser", offen: 3, text: "Ich nehme alles auf mich, damit der Frieden hält." }
+    ]},
+    { raum: "fuermich", text: "Jemand braucht dich, und du bist schon leer. Was machst du?", optionen: [
+      { typ: "macher", offen: 2, text: "Ich mache es trotzdem. Pause kommt später." },
+      { typ: "kaempfer", offen: 4, text: "Ich werde unwirsch, mache es aber trotzdem." },
+      { typ: "rueckzieher", offen: 3, text: "Ich gehe auf Abstand, ohne etwas zu sagen." },
+      { typ: "anpasser", offen: 1, text: "Ich sage Ja. Nein fühlt sich egoistisch an." }
+    ]},
+    { raum: "trauer", text: "Abends ist es still. Was passiert bei dir?", optionen: [
+      { typ: "macher", offen: 2, text: "Ich gehe nochmal an die Arbeit oder an eine Liste." },
+      { typ: "kaempfer", offen: 3, text: "Ich bin gereizt und weiß nicht genau, warum." },
+      { typ: "rueckzieher", offen: 2, text: "Ich ziehe mich zurück und will niemanden sehen." },
+      { typ: "anpasser", offen: 4, text: "Ich kümmere mich um den Abend der anderen." }
+    ]},
+    { raum: "liebe", text: "Deine Leute ziehen sich zurück. Was machst du?", optionen: [
+      { typ: "macher", offen: 4, text: "Ich halte den Laden am Laufen und rede wenig darüber." },
+      { typ: "kaempfer", offen: 3, text: "Ich werde hart und sage, dass ich das nicht brauche." },
+      { typ: "rueckzieher", offen: 1, text: "Ich ziehe mich auch zurück." },
+      { typ: "anpasser", offen: 4, text: "Ich gebe noch mehr, damit sie bleiben." }
+    ]},
+    { raum: "verletzlichkeit", text: "Du sollst sagen, was du brauchst. Was machst du?", optionen: [
+      { typ: "macher", offen: 3, text: "Ich sage, ich brauche nur, dass die Arbeit läuft." },
+      { typ: "kaempfer", offen: 3, text: "Ich sage, ich brauche nichts von niemandem." },
+      { typ: "rueckzieher", offen: 1, text: "Ich weiche aus und wechsle das Thema." },
+      { typ: "anpasser", offen: 2, text: "Ich sage, was die anderen hören wollen." }
+    ]}
   ];
 
   var SPIEGEL = [
-    { nachFrage: 8, text: "Viele Männer merken erst hier, dass sie jahrelang funktioniert haben." },
-    { nachFrage: 16, text: "Wenn es kippt, kommt oft zuerst die Trauer. Und die Frage, was eigentlich passiert ist." }
+    { nachFrage: 8, text: "Viele Männer merken erst hier, wie sie unter Druck wirklich ticken." }
   ];
-
-  var SCHLUESSEL = [
-    { zuerst: "trauer", dann: "scham", text: "Trauer und Scham sind beide eher klein. Öffne zuerst die Trauer. Wer den Verlust fühlen darf, kommt danach eher an die Scham." },
-    { zuerst: "aerger", dann: "fuermich", text: "Ärger und der Raum für dich selbst sind beide eher klein. Öffne zuerst den Ärger. Er zeigt die Grenze, mit der du dich schützen kannst." },
-    { zuerst: "verletzlichkeit", dann: "liebe", text: "Verletzlichkeit und Verbundenheit sind beide eher klein. Öffne zuerst die Verletzlichkeit. Nähe entsteht, wo Bedürfnisse gesagt werden dürfen." },
-    { zuerst: "neid", dann: "selbstwert", text: "Neid und Selbstwert sind beide eher klein. Öffne zuerst den Neid. Er zeigt oft einen eigenen Wunsch." }
-  ];
-
-  var LAGE_SATZ = {
-    trennung: "Du sitzt gerade in dem Moment, in dem sie weg ist oder die Beziehung kippt.",
-    job: "Du sitzt gerade in dem Moment, in dem der Job weg ist oder auf der Kippe steht.",
-    leer: "Du funktionierst noch. Innen ist es leer, und so geht es nicht weiter.",
-    familie: "Familie oder Freunde ziehen sich zurück, und du verstehst den Abstand nicht ganz.",
-    unklar: "Es geht so nicht weiter. Genau an dieser Stelle lohnt sich der ehrliche Blick."
-  };
 
   function raumVon(id) {
     var i;
     for (i = 0; i < ROOMS.length; i++) if (ROOMS[i].id === id) return ROOMS[i];
     return null;
   }
-
+  function typVon(id) {
+    var i;
+    for (i = 0; i < TYPEN.length; i++) if (TYPEN[i].id === id) return TYPEN[i];
+    return null;
+  }
   function gueltig(n) {
-    return n === 0 || n === 1 || n === 2 || n === 3 || n === 4;
+    return n === 0 || n === 1 || n === 2 || n === 3;
   }
-
-  function itemWert(frage, antwort) {
-    var n = Number(antwort);
-    if (!gueltig(n)) return null;
-    return frage.reverse ? n : 4 - n;
-  }
-
   function runden1(n) {
     return Math.round(n * 10) / 10;
   }
-
   function werte(antworten) {
     var sum = {};
     var anz = {};
@@ -213,114 +285,68 @@
     if (!antworten || antworten.length !== FRAGEN.length) return null;
     ROOMS.forEach(function (r) { sum[r.id] = 0; anz[r.id] = 0; });
     for (i = 0; i < FRAGEN.length; i++) {
-      var w = itemWert(FRAGEN[i], antworten[i]);
-      if (w === null) return null;
-      sum[FRAGEN[i].raum] += w;
+      var idx = Number(antworten[i]);
+      if (!gueltig(idx) || !FRAGEN[i].optionen[idx]) return null;
+      sum[FRAGEN[i].raum] += FRAGEN[i].optionen[idx].offen;
       anz[FRAGEN[i].raum] += 1;
     }
     var raeume = {};
     ROOMS.forEach(function (r) {
-      raeume[r.id] = runden1(((sum[r.id] / anz[r.id]) / 4) * 10);
+      raeume[r.id] = anz[r.id] ? runden1(sum[r.id] / anz[r.id]) : 5;
     });
     return raeume;
   }
-
-  function kleinste(raeume, n) {
-    var liste = ROOMS.map(function (r) {
-      return { id: r.id, wert: raeume[r.id], luecke: r.ideal - raeume[r.id] };
-    });
-    liste.sort(function (a, b) {
-      if (a.wert !== b.wert) return a.wert - b.wert;
-      if (a.luecke !== b.luecke) return b.luecke - a.luecke;
-      return 0;
-    });
-    var k = n || 3;
-    if (liste[2] && liste[2].wert - liste[0].wert > 2.5 && liste[1].wert - liste[0].wert <= 2.5) k = 2;
-    if (liste[1] && liste[1].wert - liste[0].wert > 3) k = 2;
-    return liste.slice(0, k);
-  }
-
-  function startHier(kleineIds) {
-    var set = {};
-    kleineIds.forEach(function (id) { set[id] = true; });
+  function typStand(antworten) {
+    var punkte = { macher: 0, kaempfer: 0, rueckzieher: 0, anpasser: 0 };
     var i;
-    for (i = 0; i < SCHLUESSEL.length; i++) {
-      if (set[SCHLUESSEL[i].zuerst] && set[SCHLUESSEL[i].dann]) return SCHLUESSEL[i];
+    if (!antworten || antworten.length !== FRAGEN.length) return null;
+    for (i = 0; i < FRAGEN.length; i++) {
+      var idx = Number(antworten[i]);
+      if (!gueltig(idx) || !FRAGEN[i].optionen[idx]) return null;
+      punkte[FRAGEN[i].optionen[idx].typ] += 1;
     }
-    if (set.scham && !set.schuld) {
-      return {
-        zuerst: "scham",
-        dann: "schuld",
-        text: "Scham ist eher klein. Schuld fragt „Was habe ich getan?“, Scham fragt „Wer bin ich?“. Oft hilft zuerst der Blick auf das, was konkret passiert ist."
-      };
-    }
-    return null;
+    var liste = TYPEN.map(function (t) { return { id: t.id, punkte: punkte[t.id] }; });
+    liste.sort(function (a, b) { return b.punkte - a.punkte; });
+    return liste;
   }
-
-  function musterTitel(klein) {
-    var ids = klein.map(function (k) { return k.id; });
-    var hat = function (id) { return ids.indexOf(id) !== -1; };
-    if (hat("trauer") && hat("verletzlichkeit")) return "Du hast funktioniert, bis es kippte.";
-    if (hat("trauer") && hat("scham")) return "Die Trauer hatte lange keinen Platz.";
-    if (hat("aerger") && hat("fuermich")) return "Du hast gehalten, bis nichts mehr ging.";
-    if (hat("liebe") && hat("verletzlichkeit")) return "Du warst da und innerlich oft weg.";
-    if (hat("scham") && hat("selbstwert")) return "Nach außen stark, innen oft zu wenig.";
-    if (hat("angst") && hat("aerger")) return "Du hast kontrolliert und geschluckt.";
-    return "Einige Räume waren lange zu.";
-  }
-
   function kompensationRaum(id, raeume) {
-    if (id === "trauer" && raeume.aerger >= 6) return "Statt Trauer kam bei dir oft Ärger oder Gereiztheit. Das war das Gefühl, das eher Platz hatte.";
-    if (id === "trauer") return "Trauer hast du wahrscheinlich mit Weitermachen und Funktionieren gehalten.";
-    if (id === "scham") return "Scham hast du wahrscheinlich mit Härte nach außen oder mit Rückzug gehalten.";
-    if (id === "verletzlichkeit") return "Bedürfnisse hast du wahrscheinlich für dich behalten. Nach außen hieß es oft: Ich komme allein klar.";
-    if (id === "angst") return "Angst hast du wahrscheinlich mit Kontrolle, Härte oder Vermeidung gehalten.";
-    if (id === "fuermich") return "Den Raum für dich hast du wahrscheinlich der Arbeit und dem Funktionieren gegeben.";
-    if (id === "aerger") return "Ärger hast du wahrscheinlich geschluckt. Später kam er als Gereiztheit oder Groll.";
-    if (id === "liebe") return "Nähe hast du wahrscheinlich auf Abstand gehalten oder dich darin verloren.";
-    if (id === "selbstwert") return "Deinen Wert hast du wahrscheinlich über Leistung und Bestätigung von außen gehalten.";
+    if (id === "trauer" && raeume.aerger >= 6) return "Statt Trauer kam bei dir oft Ärger oder Gereiztheit.";
+    if (id === "trauer") return "Trauer hast du wahrscheinlich mit Weitermachen gehalten.";
+    if (id === "scham") return "Scham hast du wahrscheinlich mit Härte oder Rückzug gehalten.";
+    if (id === "verletzlichkeit") return "Bedarf hast du wahrscheinlich für dich behalten.";
+    if (id === "angst") return "Angst hast du wahrscheinlich mit Kontrolle oder Vermeidung gehalten.";
+    if (id === "fuermich") return "Zeit für dich hast du wahrscheinlich der Arbeit und den anderen gegeben.";
+    if (id === "aerger") return "Ärger hast du wahrscheinlich geschluckt. Später kam er als Gereiztheit.";
+    if (id === "liebe") return "Nähe hast du wahrscheinlich auf Abstand gehalten.";
+    if (id === "selbstwert") return "Deinen Wert hast du wahrscheinlich über Leistung und Zustimmung gehalten.";
     if (id === "freude") return "Freude hast du wahrscheinlich gebremst und bist im Funktionieren geblieben.";
-    if (id === "schuld") return "Schuld hast du wahrscheinlich abgewehrt oder lange mit dir herumgetragen.";
-    if (id === "neid") return "Neid hast du wahrscheinlich als „Mir egal“ oder als Vergleich gehalten.";
-    return "Diesen Raum hast du wahrscheinlich klein gehalten und anders ausgeglichen.";
+    if (id === "schuld") return "Schuld hast du wahrscheinlich abgewehrt oder ganz auf dich genommen.";
+    if (id === "neid") return "Neid hast du wahrscheinlich als Gleichgültigkeit gehalten.";
+    return "Diesen Bereich hast du wahrscheinlich klein gehalten.";
   }
-
-  function kompensation(raeume) {
-    var teile = [];
-    if (raeume.fuermich <= 5) teile.push("Arbeit");
-    if (raeume.aerger <= 5) teile.push("Gereiztheit");
-    if (raeume.angst <= 5) teile.push("Kontrolle");
-    if (raeume.verletzlichkeit <= 5 || raeume.liebe <= 5) teile.push("Rückzug");
-    if (raeume.freude <= 5) teile.push("Funktionieren");
-    if (raeume.trauer <= 5) teile.push("Weitermachen");
-    if (raeume.scham <= 5) teile.push("Härte nach außen");
-    if (!teile.length) return "Einzelne Räume sind kleiner, als sie sein könnten.";
-    if (teile.length === 1) return "Lange hast du das über " + teile[0] + " gehalten.";
-    return "Lange hast du das über " + teile.slice(0, -1).join(", ") + " und " + teile[teile.length - 1] + " gehalten.";
-  }
-
-  function auswerten(antworten, lage) {
+  function auswerten(antworten) {
     var raeume = werte(antworten);
-    if (!raeume) return null;
-    var klein = kleinste(raeume, 3);
-    var ids = klein.map(function (k) { return k.id; });
-    var schluessel = startHier(ids);
-    if (schluessel && ids.indexOf(schluessel.zuerst) > 0) {
-      klein.sort(function (a, b) {
-        if (a.id === schluessel.zuerst) return -1;
-        if (b.id === schluessel.zuerst) return 1;
-        return a.wert - b.wert;
-      });
-    }
+    var stand = typStand(antworten);
+    if (!raeume || !stand) return null;
+    var typ = typVon(stand[0].id);
+    var neben = null;
+    if (stand[1] && stand[0].punkte - stand[1].punkte <= 2) neben = typVon(stand[1].id);
+    var klein = typ.raeume.map(function (id) {
+      return { id: id, wert: raeume[id] };
+    });
     return {
       raeume: raeume,
       klein: klein,
-      schluessel: schluessel,
-      titel: musterTitel(klein),
-      lageSatz: LAGE_SATZ[lage] || LAGE_SATZ.unklar,
-      kompensation: kompensation(raeume),
-      umfeld: klein.map(function (k) { return raumVon(k.id).umfeld; }),
-      kompensationRaum: klein.map(function (k) { return kompensationRaum(k.id, raeume); })
+      typ: typ,
+      neben: neben,
+      stand: stand,
+      titel: typ.name,
+      lageSatz: typ.lead,
+      basis: typ.basis,
+      kompensation: typ.kompensation,
+      umfeld: [typ.umfeld],
+      kompensationRaum: klein.map(function (k) { return kompensationRaum(k.id, raeume); }),
+      nebenSatz: neben ? "Dicht dahinter liegt bei dir: " + neben.name + "." : ""
     };
   }
 
@@ -431,18 +457,6 @@
     host.appendChild(svg);
   }
 
-  function stufenIcon(stufe) {
-    var wrap = document.createElement("span");
-    wrap.className = "er-stufe";
-    wrap.setAttribute("aria-hidden", "true");
-    var i;
-    for (i = 1; i <= 5; i++) {
-      var d = document.createElement("span");
-      if (i <= stufe) d.className = "is-on";
-      wrap.appendChild(d);
-    }
-    return wrap;
-  }
 
   function boot() {
     if (!document.body || document.body.getAttribute("data-page") !== "emotionsraeume") return;
@@ -459,7 +473,6 @@
     if (!start || !flow || !host || !go) return;
 
     var punkte = [];
-    var lage = null;
     var index = 0;
     var timer = 0;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -468,7 +481,6 @@
     schritte.push({ art: "intro", nr: 1 });
     schritte.push({ art: "intro", nr: 2 });
     schritte.push({ art: "intro", nr: 3 });
-    schritte.push({ art: "lage" });
     for (i = 0; i < FRAGEN.length; i++) {
       schritte.push({ art: "frage", nr: i });
       SPIEGEL.forEach(function (s) {
@@ -495,28 +507,28 @@
       back.hidden = index === 0;
 
       if (schritt.art === "intro") {
-        label.textContent = "Das Modell";
+        label.textContent = "Kurz vorab";
         bar.style.width = (schritt.nr * 8) + "%";
         var intro = document.createElement("div");
         intro.className = "er-intro";
         if (schritt.nr === 1) {
           var h1 = document.createElement("h2");
-          h1.textContent = "Ich in der Mitte. Elf Räume drumherum.";
+          h1.textContent = "Ich in der Mitte. Elf Bereiche drumherum.";
           intro.appendChild(h1);
           var rad = document.createElement("div");
           rad.className = "er-rad";
           intro.appendChild(rad);
           var p1 = document.createElement("p");
-          p1.textContent = "Der grüne Ring ist der Modellraum: so viel Platz darf ein Gefühl haben.";
+          p1.textContent = "Der grüne Ring zeigt, wo ein Mann stehen kann, ohne sich selbst zu verlieren.";
           intro.appendChild(p1);
           host.appendChild(intro);
           zeichneRad(rad, {}, true);
         } else if (schritt.nr === 2) {
           var h2 = document.createElement("h2");
-          h2.textContent = "Bei vielen Männern sind diese Räume zu klein.";
+          h2.textContent = "Bei vielen Männern ist hier zu wenig Platz.";
           intro.appendChild(h2);
           var ul2 = document.createElement("ul");
-          ["Trauer", "Scham", "Verletzlichkeit", "Angst", "Raum für mich selbst"].forEach(function (name) {
+          ["Trauer", "Scham", "Verletzlichkeit", "Angst", "Raum für sich selbst"].forEach(function (name) {
             var li = document.createElement("li");
             li.textContent = name;
             ul2.appendChild(li);
@@ -525,10 +537,10 @@
           host.appendChild(intro);
         } else {
           var h3 = document.createElement("h2");
-          h3.textContent = "Und dann wird ausgeglichen.";
+          h3.textContent = "Unter Druck wird ausgeglichen.";
           intro.appendChild(h3);
           var ul3 = document.createElement("ul");
-          ["Ärger als das eine erlaubte Gefühl", "Leistung und Funktionieren", "Kontrolle", "Status", "Rückzug"].forEach(function (name) {
+          ["Leistung", "Kontrolle", "Rückzug", "Anpassen"].forEach(function (name) {
             var li = document.createElement("li");
             li.textContent = name;
             ul3.appendChild(li);
@@ -572,29 +584,6 @@
         host.appendChild(form);
         ht.tabIndex = -1;
         ht.focus({ preventScroll: true });
-      } else if (schritt.art === "lage") {
-        label.textContent = "Kurz vorab";
-        bar.style.width = "8%";
-        var feldL = document.createElement("fieldset");
-        feldL.className = "choicecards er-frage";
-        var legL = document.createElement("legend");
-        legL.textContent = LAGE.frage;
-        feldL.appendChild(legL);
-        LAGE.antworten.forEach(function (a) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "er-karte-antwort";
-          btn.textContent = a.text;
-          if (lage === a.wert) btn.classList.add("is-on");
-          btn.addEventListener("click", function () {
-            lage = a.wert;
-            weiter();
-          });
-          feldL.appendChild(btn);
-        });
-        host.appendChild(feldL);
-        legL.tabIndex = -1;
-        legL.focus({ preventScroll: true });
       } else if (schritt.art === "spiegel") {
         label.textContent = "Kurz dazwischen";
         var box = document.createElement("div");
@@ -616,42 +605,18 @@
         var legend = document.createElement("legend");
         legend.textContent = frage.text;
         feld.appendChild(legend);
-        SKALA.forEach(function (opt) {
-          var lab = document.createElement("label");
-          lab.className = "choicecard er-likert";
-          var input = document.createElement("input");
-          input.type = "radio";
-          input.name = "er-antwort";
-          input.value = String(opt.wert);
-          if (punkte[schritt.nr] === opt.wert) input.checked = true;
-          var mark = document.createElement("span");
-          mark.className = "choicecard__mark";
-          lab.appendChild(input);
-          lab.appendChild(mark);
-          lab.appendChild(stufenIcon(opt.stufe));
-          var span = document.createElement("span");
-          span.className = "choicecard__text";
-          span.textContent = opt.text;
-          lab.appendChild(span);
-          feld.appendChild(lab);
-        });
-        feld.addEventListener("change", function (e) {
-          var v = Number(e.target.value);
-          if (!gueltig(v)) return;
-          punkte[schritt.nr] = v;
-          window.clearTimeout(timer);
-          timer = window.setTimeout(weiter, reduce ? 0 : 180);
-        });
-        feld.addEventListener("click", function (e) {
-          var lab = e.target.closest(".choicecard");
-          if (!lab) return;
-          var input = lab.querySelector("input");
-          if (!input) return;
-          var v = Number(input.value);
-          if (punkte[schritt.nr] === v) {
+        frage.optionen.forEach(function (opt, oi) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "er-karte-antwort";
+          btn.textContent = opt.text;
+          if (punkte[schritt.nr] === oi) btn.classList.add("is-on");
+          btn.addEventListener("click", function () {
+            punkte[schritt.nr] = oi;
             window.clearTimeout(timer);
             timer = window.setTimeout(weiter, reduce ? 0 : 180);
-          }
+          });
+          feld.appendChild(btn);
         });
         host.appendChild(feld);
         next.hidden = !gueltig(punkte[schritt.nr]);
@@ -659,20 +624,17 @@
         legend.tabIndex = -1;
         legend.focus({ preventScroll: true });
       }
-      document.title = label.textContent + " · Emotionsräume-Test";
+      document.title = label.textContent + " · Typ-Test";
       flow.scrollIntoView({ block: "start" });
     }
 
     function weiter() {
       window.clearTimeout(timer);
-      if (index < schritte.length - 1) {
-        zeichnen(index + 1);
-        return;
-      }
+      if (index < schritte.length - 1) zeichnen(index + 1);
     }
 
     function zeigen(mailOk) {
-      var r = auswerten(punkte, lage);
+      var r = auswerten(punkte);
       if (!r) return;
       flow.hidden = true;
       result.hidden = false;
@@ -686,6 +648,13 @@
       zeichneRad(document.getElementById("er-rad"), r.raeume);
       document.getElementById("er-titel").textContent = r.titel;
       document.getElementById("er-lead").textContent = r.lageSatz;
+      var basis = document.getElementById("er-basis");
+      if (basis) basis.textContent = r.basis;
+      var neben = document.getElementById("er-neben");
+      if (neben) {
+        neben.hidden = !r.nebenSatz;
+        neben.textContent = r.nebenSatz;
+      }
       document.getElementById("er-muster").textContent = r.kompensation;
       var umfeld = document.getElementById("er-umfeld");
       umfeld.textContent = "";
@@ -694,15 +663,9 @@
         li.textContent = satz;
         umfeld.appendChild(li);
       });
-
       var schluesselBox = document.getElementById("er-schluessel");
-      if (r.schluessel) {
-        schluesselBox.hidden = false;
-        schluesselBox.textContent = r.schluessel.text;
-      } else {
-        schluesselBox.hidden = true;
-        schluesselBox.textContent = "";
-      }
+      schluesselBox.hidden = true;
+      schluesselBox.textContent = "";
 
       var liste = document.getElementById("er-klein");
       liste.textContent = "";
@@ -714,7 +677,7 @@
         h.textContent = (idx + 1) + ". " + raum.name;
         var wert = document.createElement("p");
         wert.className = "er-wert";
-        wert.textContent = "Dein Raum: " + String(k.wert).replace(".", ",") + " von 10 · Modellraum: " + raum.ideal + " von 10";
+        wert.textContent = "Dein Stand: " + String(k.wert).replace(".", ",") + " von 10";
         art.appendChild(h);
         art.appendChild(wert);
         var hK = document.createElement("h3");
@@ -759,14 +722,11 @@
         liste.appendChild(art);
       });
 
-      var aria = ROOMS.map(function (room) {
-        return room.name + " " + String(r.raeume[room.id]).replace(".", ",");
-      }).join(", ");
-      document.getElementById("er-aria").textContent = r.titel + " " + aria;
+      document.getElementById("er-aria").textContent = r.titel + ". " + r.lageSatz;
       result.scrollIntoView({ block: "start" });
       var titel = document.getElementById("er-titel");
       if (titel) { titel.tabIndex = -1; titel.focus({ preventScroll: true }); }
-      document.title = "Dein Ergebnis · Emotionsräume-Test";
+      document.title = r.titel + " · Typ-Test";
     }
 
     function feldText(id, labelText, type, autocomplete) {
@@ -780,7 +740,6 @@
       input.id = id;
       input.type = type;
       input.autocomplete = autocomplete;
-      if (type === "email") input.required = true;
       wrap.appendChild(lab);
       wrap.appendChild(input);
       return wrap;
@@ -838,7 +797,7 @@
         err.classList.add("is-visible");
         return;
       }
-      var r = auswerten(punkte, lage);
+      var r = auswerten(punkte);
       if (!r) return;
       send.disabled = true;
       send.textContent = "…";
@@ -848,11 +807,11 @@
           email: email,
           consent: true,
           marketing: marketing,
-          lage: lage,
+          lage: r.typ.id,
           titel: r.titel,
-          lageSatz: r.lageSatz,
+          lageSatz: r.lageSatz + (r.nebenSatz ? " " + r.nebenSatz : ""),
           kompensation: r.kompensation,
-          schluessel: r.schluessel ? r.schluessel.text : "",
+          schluessel: r.basis,
           chartPng: png,
           rooms: ROOMS.map(function (room) {
             return { name: room.name, score: String(r.raeume[room.id]).replace(".", ","), ideal: String(room.ideal) };
@@ -870,9 +829,6 @@
             };
           })
         };
-        var fertig = function (mailOk) {
-          zeigen(mailOk);
-        };
         fetch("https://jztwnumtwihomgxwlwor.supabase.co/functions/v1/send-emotionsraeume-result", {
           method: "POST",
           headers: {
@@ -882,8 +838,8 @@
           },
           body: JSON.stringify(body)
         }).then(function (res) { return res.json().catch(function () { return {}; }); })
-          .then(function (data) { fertig(!!(data && data.mailed)); })
-          .catch(function () { fertig(false); });
+          .then(function (data) { zeigen(!!(data && data.mailed)); })
+          .catch(function () { zeigen(false); });
       });
     }
 
@@ -897,7 +853,6 @@
 
     go.addEventListener("click", function () {
       punkte = [];
-      lage = null;
       zeichnen(0);
     });
     back.addEventListener("click", function () {
@@ -909,29 +864,22 @@
     if (neu) neu.addEventListener("click", function (e) {
       e.preventDefault();
       punkte = [];
-      lage = null;
       result.hidden = true;
       start.hidden = false;
       if (faq) faq.hidden = false;
-      document.title = "Emotionsräume-Test: Was ist eigentlich passiert?";
+      document.title = "Welcher Mann bist du, wenn es eng wird?";
       start.scrollIntoView({ block: "start" });
     });
   }
 
   return {
-    SKALA: SKALA,
-    LAGE: LAGE,
     ROOMS: ROOMS,
+    TYPEN: TYPEN,
     FRAGEN: FRAGEN,
     SPIEGEL: SPIEGEL,
-    SCHLUESSEL: SCHLUESSEL,
     gueltig: gueltig,
-    itemWert: itemWert,
     werte: werte,
-    kleinste: kleinste,
-    startHier: startHier,
-    musterTitel: musterTitel,
-    kompensation: kompensation,
+    typStand: typStand,
     kompensationRaum: kompensationRaum,
     auswerten: auswerten,
     boot: boot

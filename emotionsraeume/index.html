@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emotionsräume-Test: Was ist eigentlich passiert?</title>
-<meta name="description" content="22 kurze Fragen. Danach siehst du, welche Räume bei dir lange zu waren, wie du das gehalten hast und was als Nächstes hilft. Kostenlos, ohne Anmeldung.">
+<title>Welcher Mann bist du, wenn es eng wird?</title>
+<meta name="description" content="16 kurze Situationen. Danach siehst du, welcher Typ du unter Druck bist und was als Nächstes hilft. Kostenlos.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.shiftmyhorizon.com/emotionsraeume">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Janosch Brase">
-<meta property="og:title" content="Emotionsräume-Test: Was ist eigentlich passiert?">
-<meta property="og:description" content="22 kurze Fragen. Danach siehst du deine Emotionsräume und den nächsten Schritt. Kostenlos, ohne Anmeldung.">
+<meta property="og:title" content="Welcher Mann bist du, wenn es eng wird?">
+<meta property="og:description" content="16 kurze Situationen. Danach siehst du, welcher Typ du unter Druck bist. Kostenlos.">
 <meta property="og:url" content="https://www.shiftmyhorizon.com/emotionsraeume">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Emotionsräume-Test: Was ist eigentlich passiert?">
-<meta name="twitter:description" content="22 kurze Fragen. Kostenlos, ohne Anmeldung.">
+<meta name="twitter:title" content="Welcher Mann bist du, wenn es eng wird?">
+<meta name="twitter:description" content="16 kurze Situationen. Kostenlos.">
 <meta name="theme-color" content="#0A141B">
 <link rel="preload" href="/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,7 +36,7 @@
     {
       "@type": "Question",
       "name": "Werden die Antworten gespeichert?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Die einzelnen Antworten bleiben im Browser. Für die Auswertung speichern wir Vorname, E-Mail, das Muster und die kleinsten Räume." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Die einzelnen Antworten bleiben im Browser. Für die Auswertung speichern wir Vorname, E-Mail, den Typ und die kleinsten Bereiche." }
     },
     {
       "@type": "Question",
@@ -77,13 +77,13 @@
     <div class="hero__bg"><div class="scene"></div></div>
     <div class="hero__shade"></div>
     <div class="wrap">
-      <span class="eyebrow rv-hero" id="er-eyebrow">Emotionsräume-Test · 3 Minuten</span>
-      <h1 class="rv-hero d1" id="er-headline">Du trägst Verantwortung für alle. Und wo bist eigentlich du?</h1>
-      <p class="lead" id="er-subline">Wenn es nicht mehr weitergeht, nach einer Trennung, im Burnout oder wenn die Familie Abstand nimmt, zeigt der Test, welcher Raum bei dir zu klein geworden ist.</p>
+      <span class="eyebrow rv-hero" id="er-eyebrow">Typ-Test · 3 Minuten</span>
+      <h1 class="rv-hero d1" id="er-headline">Welcher Mann bist du, wenn es eng wird?</h1>
+      <p class="lead" id="er-subline">Verantwortung übernehmen, ohne dich selbst zu verlieren. Wenn der Druck steigt, zeigt der Test, wie du dann wirklich tickst.</p>
       <div class="hero__actions" style="margin-top:28px">
         <button class="btn btn--primary" type="button" id="er-go">Test starten</button>
       </div>
-      <p class="hero__note">22 kurze Fragen. Nur antippen. Danach siehst du dein Muster.</p>
+      <p class="hero__note">16 kurze Situationen. Nur antippen. Danach siehst du deinen Typ.</p>
       <p class="hero__note">Die Auswertung siehst du, nachdem du deine E-Mail hinterlassen hast. Die einzelnen Antworten speichern wir nicht.</p>
     </div>
   </section>
@@ -91,7 +91,7 @@
   <section class="sec sec--paper er-flow" id="er-flow" hidden>
     <div class="wrap">
       <div class="progress" aria-hidden="true"><div class="progress__bar" id="er-bar"></div></div>
-      <p class="progress__label" id="er-label" aria-live="polite">Frage 1 von 22</p>
+      <p class="progress__label" id="er-label" aria-live="polite">Frage 1 von 16</p>
       <div id="er-screen"></div>
       <button class="btn btn--primary er-weiter" type="button" id="er-next" hidden>Weiter</button>
       <button class="er-zurueck" type="button" id="er-back" hidden>Zurück</button>
@@ -101,14 +101,16 @@
   <section class="sec sec--white" id="er-result" hidden>
     <div class="wrap er-result">
       <p class="visually-hidden" id="er-aria"></p>
-      <span class="eyebrow">Dein Emotionsräume-Test</span>
+      <span class="eyebrow">Dein Typ unter Druck</span>
       <div class="er-rad" id="er-rad"></div>
       <ul class="er-legende">
         <li><span class="ist-modell" aria-hidden="true"></span>Modellraum</li>
         <li><span class="ist-du" aria-hidden="true"></span>Dein Raum</li>
       </ul>
-      <h1 id="er-titel">Dein Muster</h1>
+      <h1 id="er-titel">Dein Typ</h1>
       <p id="er-lead"></p>
+      <p id="er-neben" hidden></p>
+      <p class="er-hinweis" id="er-basis"></p>
       <p class="er-hinweis" id="er-mailhinweis" hidden></p>
       <div class="er-bloecke">
         <article class="er-block">
@@ -145,7 +147,7 @@
         </details>
         <details>
           <summary>Werden die Antworten gespeichert?</summary>
-          <p>Die einzelnen Antworten bleiben in diesem Fenster. Wenn du die Auswertung anforderst, speichern wir Vorname, E-Mail, das Muster und die kleinsten Räume und schicken dir das Ergebnis.</p>
+          <p>Die einzelnen Antworten bleiben in diesem Fenster. Wenn du die Auswertung anforderst, speichern wir Vorname, E-Mail, den Typ und die kleinsten Bereiche und schicken dir das Ergebnis.</p>
         </details>
         <details>
           <summary>Ist das eine Diagnose?</summary>

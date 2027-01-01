@@ -1,4 +1,4 @@
-/* Rechnung des Emotionsräume-Tests. Aufruf: node emotionsraeume/test-logik.js */
+/* Rechnung des Typ-Tests. Aufruf: node emotionsraeume/test-logik.js */
 var assert = require("assert");
 var api = require("./test.js");
 
@@ -7,55 +7,49 @@ function eq(name, got, want) {
   console.log("ok", name);
 }
 
-function fuellen(wertFuer) {
-  return api.FRAGEN.map(function (f) {
-    var raumOffen = typeof wertFuer === "function" ? wertFuer(f.raum) : wertFuer;
-    if (f.reverse) return raumOffen;
-    return 4 - raumOffen;
-  });
+function alle(typIndex) {
+  return api.FRAGEN.map(function () { return typIndex; });
 }
 
-eq("22 fragen", api.FRAGEN.length, 22);
+eq("16 fragen", api.FRAGEN.length, 16);
+eq("4 typen", api.TYPEN.length, 4);
 eq("11 raeume", api.ROOMS.length, 11);
-eq("2 spiegel", api.SPIEGEL.length, 2);
 
-var zaehlung = {};
-api.ROOMS.forEach(function (r) { zaehlung[r.id] = 0; });
-var reverse = 0;
-api.FRAGEN.forEach(function (f) {
-  zaehlung[f.raum] += 1;
-  if (f.reverse) reverse += 1;
-  assert.ok(f.text.length <= 62, "frage zu lang: " + f.text);
+var typen = { macher: 0, kaempfer: 1, rueckzieher: 2, anpasser: 3 };
+api.FRAGEN.forEach(function (f, i) {
+  assert.ok(f.optionen && f.optionen.length === 4, "frage " + i + " braucht 4 antworten");
+  assert.ok(f.text.length <= 70, "frage zu lang: " + f.text);
+  var seen = {};
+  f.optionen.forEach(function (o) {
+    assert.ok(typen[o.typ] !== undefined, "unbekannter typ " + o.typ);
+    assert.ok(o.offen >= 0 && o.offen <= 10, "offen ausserhalb");
+    seen[o.typ] = true;
+  });
+  eq("frage " + i + " deckt alle typen", Object.keys(seen).length, 4);
 });
-api.ROOMS.forEach(function (r) {
-  eq(r.id + " zwei fragen", zaehlung[r.id], 2);
-});
-eq("elf reverse", reverse, 11);
 
-var offen = api.werte(fuellen(4));
-api.ROOMS.forEach(function (r) { eq("offen " + r.id, offen[r.id], 10); });
-var zu = api.werte(fuellen(0));
-api.ROOMS.forEach(function (r) { eq("zu " + r.id, zu[r.id], 0); });
-
-var gemischt = fuellen(function (id) {
-  if (id === "trauer") return 0;
-  if (id === "scham") return 1;
-  return 4;
+["macher", "kaempfer", "rueckzieher", "anpasser"].forEach(function (id, idx) {
+  var r = api.auswerten(alle(idx));
+  eq("typ " + id, r.typ.id, id);
+  eq("kein neben bei eindeutig " + id, r.neben, null);
+  eq("drei raeume " + id, r.klein.length, 3);
+  assert.ok(r.basis.indexOf("Dieser Typ basiert auf") === 0, "basis fehlt");
 });
-var r = api.auswerten(gemischt, "trennung");
-eq("trauer klein", r.raeume.trauer, 0);
-eq("scham klein", r.raeume.scham, 2.5);
-eq("schluessel trauer", r.schluessel && r.schluessel.zuerst, "trauer");
-eq("lage trennung", r.lageSatz.indexOf("sie weg") !== -1, true);
-eq("kompensation trauer", api.kompensationRaum("trauer", { aerger: 8, trauer: 0 }).indexOf("Ärger") !== -1, true);
+
+var gemischt = alle(0);
+var n;
+for (n = 0; n < 7; n++) gemischt[n] = 1;
+var nah = api.auswerten(gemischt);
+eq("macher bleibt vorn", nah.typ.id, "macher");
+eq("kaempfer als neben", nah.neben && nah.neben.id, "kaempfer");
+
+var rueck = api.werte(alle(2));
+eq("rueckzieher naehe klein", rueck.liebe <= 3, true);
+eq("ungueltig", api.werte([1, 2, 3]), null);
+
 api.ROOMS.forEach(function (r) {
   assert.ok(r.signals && r.signals.length >= 3, r.id + " signale");
   assert.ok(r.first && r.first.length >= 3, r.id + " uebung");
 });
 console.log("ok signale und erste uebung");
-assert.ok(r.titel.length > 10, "titel fehlt");
-console.log("ok titel", r.titel);
-
-eq("ungueltig", api.werte([1, 2, 3]), null);
-
-if (!process.exitCode) console.log("alle faelle ok");
+console.log("alle faelle ok");

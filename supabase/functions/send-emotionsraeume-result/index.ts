@@ -89,12 +89,12 @@ function mailHtml(input: {
 
   return `<!DOCTYPE html><html lang="de"><body style="margin:0;background:#F4F3EF;color:#16130E">
     <div style="max-width:600px;margin:0 auto;padding:28px 18px;font:16px/1.55 sans-serif">
-      <p style="margin:0 0 8px;color:#13796A;font:13px/1.4 sans-serif;letter-spacing:.08em;text-transform:uppercase">Emotionsräume-Test</p>
+      <p style="margin:0 0 8px;color:#13796A;font:13px/1.4 sans-serif;letter-spacing:.08em;text-transform:uppercase">Typ-Test</p>
       <p style="margin:0 0 16px">${hello}</p>
       <h1 style="font:28px/1.2 Georgia,serif;margin:0 0 12px">${escapeHtml(input.titel)}</h1>
       <p style="margin:0 0 16px">${escapeHtml(input.lageSatz)}</p>
       ${chart}
-      <p style="margin:0 0 8px"><strong>Deine Räume</strong></p>
+      <p style="margin:0 0 8px"><strong>Dein Stand</strong></p>
       <table style="width:100%;border-collapse:collapse;margin:0 0 18px">${bars}</table>
       <p style="margin:0 0 16px">${escapeHtml(input.kompensation)}</p>
       ${input.schluessel ? `<p style="background:#E9F3F0;border-radius:12px;padding:14px;margin:0 0 16px">${escapeHtml(input.schluessel)}</p>` : ""}
@@ -106,11 +106,12 @@ function mailHtml(input: {
   </body></html>`;
 }
 
-function mailText(input: { name: string; titel: string; klein: SmallRoom[] }): string {
+function mailText(input: { name: string; titel: string; basis: string; klein: SmallRoom[] }): string {
   const lines = [
     input.name ? `Hallo ${input.name},` : "Hallo,",
     "",
     input.titel,
+    input.basis || "",
     "",
     ...input.klein.map((room, i) => `${i + 1}. ${room.name}: ${room.score} von 10. ${room.compensation}`),
     "",
@@ -215,9 +216,9 @@ Deno.serve(async (req) => {
     const payload: Record<string, unknown> = {
       from,
       to: [email],
-      subject: "Deine Auswertung: Emotionsräume-Test",
+      subject: "Deine Auswertung: Welcher Mann bist du, wenn es eng wird?",
       html: mailHtml({ name, titel, lageSatz, kompensation, rooms, klein, schluessel, chart: chart.length > 40 && chart.length < 500000 }),
-      text: mailText({ name, titel, klein }),
+      text: mailText({ name, titel, basis: schluessel, klein }),
     };
     if (chart.length > 40 && chart.length < 500000) {
       payload.attachments = [{ filename: "emotionsraeume.png", content: chart, content_id: "emotionsraeume" }];
