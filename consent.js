@@ -320,9 +320,47 @@
   var stored = readConsent();
   if (stored) applyConsent(stored);
 
+  function widerrufVisible() {
+    var links = document.querySelectorAll("a.smh-widerruf");
+    for (var i = 0; i < links.length; i++) {
+      var el = links[i];
+      if (el.classList.contains("smh-widerruf-float")) continue;
+      var style = window.getComputedStyle(el);
+      if (style.display === "none" || style.visibility === "hidden") continue;
+      if (el.getClientRects().length) return true;
+    }
+    return false;
+  }
+
+  function syncWiderrufLink() {
+    var existing = document.querySelector(".smh-widerruf-float");
+    if (widerrufVisible()) {
+      if (existing) existing.remove();
+      return;
+    }
+    if (existing || !document.body) return;
+    var link = document.createElement("a");
+    link.className = "smh-widerruf smh-widerruf-float";
+    link.href = "/widerruf";
+    link.textContent = "Vertrag widerrufen";
+    document.body.appendChild(link);
+  }
+
+  function watchWiderrufLink() {
+    syncWiderrufLink();
+    window.addEventListener("resize", syncWiderrufLink);
+    if (window.MutationObserver && document.body) {
+      var observer = new MutationObserver(syncWiderrufLink);
+      observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    }
+    setTimeout(syncWiderrufLink, 300);
+    setTimeout(syncWiderrufLink, 1200);
+  }
+
   function start() {
     buildUi();
     if (!stored && cfg.prompt && ui) ui.open(null);
+    watchWiderrufLink();
   }
 
   if (document.body) start();
