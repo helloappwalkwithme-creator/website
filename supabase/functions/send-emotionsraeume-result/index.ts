@@ -50,6 +50,8 @@ function mailHtml(input: {
   rooms: RoomLine[];
   klein: SmallRoom[];
   schluessel: string;
+  fleck: string;
+  johari: string;
   chart: boolean;
 }): string {
   const hello = input.name ? `Hallo ${escapeHtml(input.name)},` : "Hallo,";
@@ -98,6 +100,7 @@ function mailHtml(input: {
       <table style="width:100%;border-collapse:collapse;margin:0 0 18px">${bars}</table>
       <p style="margin:0 0 16px">${escapeHtml(input.kompensation)}</p>
       ${input.schluessel ? `<p style="background:#E9F3F0;border-radius:12px;padding:14px;margin:0 0 16px">${escapeHtml(input.schluessel)}</p>` : ""}
+      ${input.fleck ? `<div style="border:1px solid #E6E2D9;border-radius:14px;padding:16px;margin:0 0 16px"><h2 style="font:22px/1.25 Georgia,serif;margin:0 0 8px">Dein blinder Fleck</h2><p style="margin:0 0 8px">${escapeHtml(input.fleck)}</p><p style="margin:0;color:#6E685F;font-size:14px">${escapeHtml(input.johari)}</p></div>` : ""}
       ${cards}
       <p style="margin:22px 0 12px"><a href="https://www.shiftmyhorizon.com/session" style="display:inline-block;background:#13796A;color:#fff;text-decoration:none;padding:14px 18px;border-radius:12px;font-weight:600">Kostenloses 30-Minuten-Gespräch anfragen</a></p>
       <p style="margin:0 0 8px;color:#6E685F;font-size:14px">30 Minuten per Video-Call. Kostenlos. Danach musst du dich für nichts entscheiden.</p>
@@ -106,12 +109,16 @@ function mailHtml(input: {
   </body></html>`;
 }
 
-function mailText(input: { name: string; titel: string; basis: string; klein: SmallRoom[] }): string {
+function mailText(input: { name: string; titel: string; basis: string; fleck: string; johari: string; klein: SmallRoom[] }): string {
   const lines = [
     input.name ? `Hallo ${input.name},` : "Hallo,",
     "",
     input.titel,
     input.basis || "",
+    "",
+    "Dein blinder Fleck",
+    input.fleck || "",
+    input.johari || "",
     "",
     ...input.klein.map((room, i) => `${i + 1}. ${room.name}: ${room.score} von 10. ${room.compensation}`),
     "",
@@ -145,6 +152,8 @@ Deno.serve(async (req) => {
   const lageSatz = clip(body.lageSatz, 240);
   const kompensation = clip(body.kompensation, 300);
   const schluessel = clip(body.schluessel, 400);
+  const fleck = clip(body.fleck, 700);
+  const johari = clip(body.johari, 240);
   const roomsRaw = Array.isArray(body.rooms) ? body.rooms.slice(0, 11) : [];
   const kleinRaw = Array.isArray(body.klein) ? body.klein.slice(0, 3) : [];
   if (!titel || roomsRaw.length !== 11 || kleinRaw.length < 2) return json(400, { error: "result" });
@@ -192,9 +201,10 @@ Deno.serve(async (req) => {
         pattern: titel,
         smallest_rooms: klein.map((room) => room.name),
         room_scores: scores,
+        blind_spot: fleck || null,
         consent_result: true,
         consent_marketing: marketing,
-        consent_text_version: "2027-01",
+        consent_text_version: "2027-01-fleck",
         mail_status: "pending",
       }),
     });
@@ -217,8 +227,8 @@ Deno.serve(async (req) => {
       from,
       to: [email],
       subject: "Deine Auswertung: Welcher Mann bist du, wenn es eng wird?",
-      html: mailHtml({ name, titel, lageSatz, kompensation, rooms, klein, schluessel, chart: chart.length > 40 && chart.length < 500000 }),
-      text: mailText({ name, titel, basis: schluessel, klein }),
+      html: mailHtml({ name, titel, lageSatz, kompensation, rooms, klein, schluessel, fleck, johari, chart: chart.length > 40 && chart.length < 500000 }),
+      text: mailText({ name, titel, basis: schluessel, fleck, johari, klein }),
     };
     if (chart.length > 40 && chart.length < 500000) {
       payload.attachments = [{ filename: "emotionsraeume.png", content: chart, content_id: "emotionsraeume" }];

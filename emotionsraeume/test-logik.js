@@ -52,4 +52,36 @@ api.ROOMS.forEach(function (r) {
   assert.ok(r.first && r.first.length >= 3, r.id + " uebung");
 });
 console.log("ok signale und erste uebung");
+
+eq("8 einschaetzungen", api.SCHAETZUNG.length, 8);
+
+function hoch() {
+  return { selbstwert: 4, kontrolle: 4, scham: 4, trauer: 4, angst: 4, naehe: 4, aerger: 4, fuermich: 4 };
+}
+function nahDran(raeume) {
+  var s = {};
+  api.SCHAETZUNG.forEach(function (item) {
+    if (!item.raum) { s[item.id] = 2; return; }
+    var v = raeume[item.raum];
+    s[item.id] = v >= 7 ? 3 : v >= 4 ? 2 : 1;
+  });
+  s.kontrolle = 2;
+  return s;
+}
+
+var macherHoch = api.auswerten(alle(0), hoch());
+assert.ok(macherHoch.fleck && macherHoch.fleck.saetze.length >= 1, "fleck fehlt");
+assert.ok(macherHoch.fleck.zusammenfassung.indexOf("Selbstwert") !== -1, "macher selbstwert");
+assert.ok(macherHoch.fleck.johari.indexOf("Johari") !== -1, "johari");
+console.log("ok macher blinder fleck", macherHoch.fleck.zusammenfassung);
+
+var kaempferHoch = api.auswerten(alle(1), hoch());
+assert.ok(kaempferHoch.fleck.zusammenfassung.indexOf("Ärger") !== -1 || kaempferHoch.fleck.zusammenfassung.indexOf("direkt") !== -1, "kaempfer aerger");
+console.log("ok kaempfer blinder fleck");
+
+var passend = api.auswerten(alle(0), nahDran(api.werte(alle(0))));
+assert.ok(passend.fleck.zusammenfassung.indexOf("nah beieinander") !== -1, "kein grosser fleck");
+console.log("ok kein grosser fleck");
+
+eq("ohne schaetzung kein fleck", api.auswerten(alle(0)).fleck, null);
 console.log("alle faelle ok");
