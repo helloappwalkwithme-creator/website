@@ -324,7 +324,95 @@
     if (id === "neid") return "Neid hast du wahrscheinlich als Gleichgültigkeit gehalten.";
     return "Diesen Bereich hast du wahrscheinlich klein gehalten.";
   }
-  function auswerten(antworten) {
+  var SCHAETZUNG = [
+    { id: "selbstwert", raum: "selbstwert", frage: "Wie fest stehst du zu dir?" },
+    { id: "kontrolle", raum: null, frage: "Wie gut hast du im Griff, was in dir hochkommt?" },
+    { id: "scham", raum: "scham", frage: "Wie gut kommst du mit Fehlern klar, ohne dich zu verstecken?" },
+    { id: "trauer", raum: "trauer", frage: "Wie gut kannst du zulassen, dass etwas fehlt?" },
+    { id: "angst", raum: "angst", frage: "Wie gut kannst du Angst bei dir lassen?" },
+    { id: "naehe", raum: "liebe", frage: "Wie nah lässt du jemanden ran?" },
+    { id: "aerger", raum: "aerger", frage: "Wie klar sagst du, wenn dir etwas nicht passt?" },
+    { id: "fuermich", raum: "fuermich", frage: "Wie viel Zeit bleibt für dich?" }
+  ];
+  var STUFEN = [
+    { wert: 0, text: "Kaum" },
+    { wert: 1, text: "Wenig" },
+    { wert: 2, text: "Mittel" },
+    { wert: 3, text: "Viel" },
+    { wert: 4, text: "Stark" }
+  ];
+  var JOHARI = "Grundlage ist das Johari-Fenster. Der blinde Fleck ist das, was du an dir nicht siehst und was im Verhalten trotzdem sichtbar wird.";
+
+  function stufeOk(n) {
+    return n === 0 || n === 1 || n === 2 || n === 3 || n === 4;
+  }
+  function stufeWert(n) {
+    return n * 2.5;
+  }
+  function schaetzungVoll(schaetzung) {
+    var i;
+    if (!schaetzung) return false;
+    for (i = 0; i < SCHAETZUNG.length; i++) {
+      if (!stufeOk(schaetzung[SCHAETZUNG[i].id])) return false;
+    }
+    return true;
+  }
+  function fleckSatz(id) {
+    if (id === "selbstwert") return "Du schätzt deinen Selbstwert hoch ein. Deine Antworten zeigen eher einen Stolz, der als Fassade hält. Du hältst dich über Leistung und darüber, wie du dastehst.";
+    if (id === "aerger") return "Du schätzt dich als klar und direkt ein. Deine Antworten zeigen eher Ärger als Abwehr.";
+    if (id === "scham") return "Du schätzt, dass du mit Fehlern gut klarkommst. Deine Antworten zeigen eher, dass Scham kaum Zugang hat.";
+    if (id === "kontrolle") return "Du schätzt, dass du gut im Griff hast, was in dir hochkommt. Deine Antworten zeigen eher, dass einiges klein bleibt und anders gehalten wird.";
+    if (id === "trauer") return "Du schätzt, dass du Trauer zulassen kannst. Deine Antworten zeigen eher, dass Trauer bei dir wenig Platz hat.";
+    if (id === "angst") return "Du schätzt, dass du Angst bei dir lassen kannst. Deine Antworten zeigen eher Kontrolle oder Ausweichen.";
+    if (id === "naehe") return "Du schätzt, dass du Nähe zulässt. Deine Antworten zeigen eher Abstand.";
+    if (id === "fuermich") return "Du schätzt, dass Zeit für dich bleibt. Deine Antworten zeigen eher, dass diese Zeit weggeht.";
+    return "";
+  }
+  function blinderFleck(schaetzung, raeume, typ) {
+    var kandidaten = [];
+    var kleine = 0;
+    if (!schaetzungVoll(schaetzung) || !raeume || !typ) return null;
+    SCHAETZUNG.forEach(function (item) {
+      var selbst = stufeWert(schaetzung[item.id]);
+      var ist;
+      if (!item.raum) return;
+      ist = raeume[item.raum];
+      if (ist <= 4.5) kleine += 1;
+      if (selbst >= 7.5 && ist <= 4.5 && selbst - ist >= 3) {
+        kandidaten.push({ id: item.id, gap: selbst - ist, text: fleckSatz(item.id) });
+      }
+    });
+    if (stufeWert(schaetzung.selbstwert) >= 7.5 && (typ.id === "macher" || typ.id === "kaempfer") && raeume.selbstwert <= 5) {
+      kandidaten.push({ id: "selbstwert", gap: 9, text: fleckSatz("selbstwert") });
+    }
+    if (stufeWert(schaetzung.aerger) >= 7.5 && typ.id === "kaempfer") {
+      kandidaten.push({ id: "aerger", gap: 8.5, text: fleckSatz("aerger") });
+    }
+    if (stufeWert(schaetzung.scham) >= 7.5 && raeume.scham <= 4) {
+      kandidaten.push({ id: "scham", gap: 8, text: fleckSatz("scham") });
+    }
+    if (stufeWert(schaetzung.kontrolle) >= 7.5 && kleine >= 2) {
+      kandidaten.push({ id: "kontrolle", gap: 7.5, text: fleckSatz("kontrolle") });
+    }
+    kandidaten.sort(function (a, b) { return b.gap - a.gap; });
+    var gesehen = {};
+    var saetze = [];
+    kandidaten.forEach(function (k) {
+      if (gesehen[k.id] || saetze.length >= 2) return;
+      gesehen[k.id] = true;
+      saetze.push(k.text);
+    });
+    if (!saetze.length) {
+      saetze.push("Deine Einschätzung und deine Antworten liegen nah beieinander. Einen großen blinden Fleck zeigen die Antworten hier nicht.");
+    }
+    return {
+      saetze: saetze,
+      johari: JOHARI,
+      zusammenfassung: saetze.join(" ")
+    };
+  }
+
+  function auswerten(antworten, schaetzung) {
     var raeume = werte(antworten);
     var stand = typStand(antworten);
     if (!raeume || !stand) return null;
@@ -346,7 +434,8 @@
       kompensation: typ.kompensation,
       umfeld: [typ.umfeld],
       kompensationRaum: klein.map(function (k) { return kompensationRaum(k.id, raeume); }),
-      nebenSatz: neben ? "Dicht dahinter liegt bei dir: " + neben.name + "." : ""
+      nebenSatz: neben ? "Dicht dahinter liegt bei dir: " + neben.name + "." : "",
+      fleck: blinderFleck(schaetzung, raeume, typ)
     };
   }
 
@@ -473,6 +562,7 @@
     if (!start || !flow || !host || !go) return;
 
     var punkte = [];
+    var schaetzung = {};
     var index = 0;
     var timer = 0;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -481,6 +571,8 @@
     schritte.push({ art: "intro", nr: 1 });
     schritte.push({ art: "intro", nr: 2 });
     schritte.push({ art: "intro", nr: 3 });
+    schritte.push({ art: "schaetzung", nr: 1 });
+    schritte.push({ art: "schaetzung", nr: 2 });
     for (i = 0; i < FRAGEN.length; i++) {
       schritte.push({ art: "frage", nr: i });
       SPIEGEL.forEach(function (s) {
@@ -554,6 +646,64 @@
         }
         next.hidden = false;
         next.textContent = schritt.nr === 3 ? "Test starten" : "Weiter";
+      } else if (schritt.art === "schaetzung") {
+        label.textContent = "Deine Einschätzung";
+        bar.style.width = (schritt.nr === 1 ? "18%" : "24%");
+        var boxS = document.createElement("div");
+        boxS.className = "er-schaetz";
+        var hS = document.createElement("h2");
+        hS.textContent = schritt.nr === 1 ? "Wie schätzt du dich ein?" : "Und wie sieht es hier aus?";
+        boxS.appendChild(hS);
+        var pS = document.createElement("p");
+        pS.textContent = "Tipp, wie stark das bei dir ist. Danach kommen die Situationen.";
+        boxS.appendChild(pS);
+        var von = schritt.nr === 1 ? 0 : 4;
+        var bis = von + 4;
+        var k;
+        for (k = von; k < bis; k++) {
+          (function (item) {
+            var zeile = document.createElement("div");
+            zeile.className = "er-item";
+            var frage = document.createElement("p");
+            frage.textContent = item.frage;
+            zeile.appendChild(frage);
+            var chips = document.createElement("div");
+            chips.className = "er-chips";
+            chips.setAttribute("role", "group");
+            chips.setAttribute("aria-label", item.frage);
+            STUFEN.forEach(function (stufe) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.textContent = stufe.text;
+              if (schaetzung[item.id] === stufe.wert) btn.classList.add("is-on");
+              btn.addEventListener("click", function () {
+                schaetzung[item.id] = stufe.wert;
+                var alle = chips.querySelectorAll("button");
+                var b;
+                for (b = 0; b < alle.length; b++) alle[b].classList.remove("is-on");
+                btn.classList.add("is-on");
+                var bereit = true;
+                var n;
+                for (n = von; n < bis; n++) {
+                  if (!stufeOk(schaetzung[SCHAETZUNG[n].id])) bereit = false;
+                }
+                next.hidden = !bereit;
+              });
+              chips.appendChild(btn);
+            });
+            zeile.appendChild(chips);
+            boxS.appendChild(zeile);
+          })(SCHAETZUNG[k]);
+        }
+        host.appendChild(boxS);
+        var fertig = true;
+        for (k = von; k < bis; k++) {
+          if (!stufeOk(schaetzung[SCHAETZUNG[k].id])) fertig = false;
+        }
+        next.hidden = !fertig;
+        next.textContent = "Weiter";
+        hS.tabIndex = -1;
+        hS.focus({ preventScroll: true });
       } else if (schritt.art === "tor") {
         label.textContent = "Deine Auswertung";
         bar.style.width = "100%";
@@ -634,7 +784,7 @@
     }
 
     function zeigen(mailOk) {
-      var r = auswerten(punkte);
+      var r = auswerten(punkte, schaetzung);
       if (!r) return;
       flow.hidden = true;
       result.hidden = false;
@@ -666,6 +816,27 @@
       var schluesselBox = document.getElementById("er-schluessel");
       schluesselBox.hidden = true;
       schluesselBox.textContent = "";
+      var fleckBox = document.getElementById("er-fleck");
+      if (fleckBox) {
+        fleckBox.textContent = "";
+        if (r.fleck) {
+          var hF = document.createElement("h2");
+          hF.textContent = "Dein blinder Fleck";
+          fleckBox.appendChild(hF);
+          r.fleck.saetze.forEach(function (satz) {
+            var pF = document.createElement("p");
+            pF.textContent = satz;
+            fleckBox.appendChild(pF);
+          });
+          var pJ = document.createElement("p");
+          pJ.className = "er-hinweis";
+          pJ.textContent = r.fleck.johari;
+          fleckBox.appendChild(pJ);
+          fleckBox.hidden = false;
+        } else {
+          fleckBox.hidden = true;
+        }
+      }
 
       var liste = document.getElementById("er-klein");
       liste.textContent = "";
@@ -797,8 +968,8 @@
         err.classList.add("is-visible");
         return;
       }
-      var r = auswerten(punkte);
-      if (!r) return;
+      var r = auswerten(punkte, schaetzung);
+      if (!r || !r.fleck) return;
       send.disabled = true;
       send.textContent = "…";
       radPng(r.raeume, function (png) {
@@ -812,6 +983,8 @@
           lageSatz: r.lageSatz + (r.nebenSatz ? " " + r.nebenSatz : ""),
           kompensation: r.kompensation,
           schluessel: r.basis,
+          fleck: r.fleck.zusammenfassung,
+          johari: r.fleck.johari,
           chartPng: png,
           rooms: ROOMS.map(function (room) {
             return { name: room.name, score: String(r.raeume[room.id]).replace(".", ","), ideal: String(room.ideal) };
@@ -853,6 +1026,7 @@
 
     go.addEventListener("click", function () {
       punkte = [];
+      schaetzung = {};
       zeichnen(0);
     });
     back.addEventListener("click", function () {
@@ -864,6 +1038,7 @@
     if (neu) neu.addEventListener("click", function (e) {
       e.preventDefault();
       punkte = [];
+      schaetzung = {};
       result.hidden = true;
       start.hidden = false;
       if (faq) faq.hidden = false;
@@ -877,6 +1052,8 @@
     TYPEN: TYPEN,
     FRAGEN: FRAGEN,
     SPIEGEL: SPIEGEL,
+    SCHAETZUNG: SCHAETZUNG,
+    blinderFleck: blinderFleck,
     gueltig: gueltig,
     werte: werte,
     typStand: typStand,
