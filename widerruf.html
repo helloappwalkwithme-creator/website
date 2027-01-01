@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'denied',
+  personalization_storage: 'denied',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+gtag('set', 'ads_data_redaction', true);
+gtag('set', 'url_passthrough', true);
+</script>
+<link rel="stylesheet" href="/consent.css">
+<script src="/consent.js" data-prompt="1" data-gtm="GTM-523HRG3C" data-ads="ca-pub-1430151545959801"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertrag widerrufen - Shift My Horizon</title>
+    <meta name="robots" content="noindex,follow">
+    <style>
+        :root {
+            --dark: #121212;
+            --gray: #1e1e1e;
+            --border: #333333;
+            --accent: #d4af37;
+            --text: #ffffff;
+            --text-muted: #cccccc;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--gray);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        h1 {
+            font-size: 2rem;
+            margin-top: 0;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+        h2 { font-size: 1.35rem; margin-top: 28px; color: var(--accent); }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+        .back-link:hover { color: #fff; }
+        .container a:not(.back-link):not(.smh-widerruf) { color: var(--accent); }
+        label { display: block; margin: 16px 0 6px; font-weight: 600; }
+        input[type="text"], input[type="email"], input[type="date"] {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #121212;
+            color: var(--text);
+            font: inherit;
+        }
+        .hint { color: var(--text-muted); font-size: 0.95rem; margin: 4px 0 0; }
+        .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+        button.primary, button.secondary {
+            min-height: 44px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        button.primary {
+            background: var(--accent);
+            color: #121212;
+            border: 0;
+        }
+        button.secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .error {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border: 1px solid #a33;
+            border-radius: 8px;
+            color: #ffd0d0;
+        }
+        dl { margin: 16px 0 0; }
+        dt { color: var(--text-muted); font-size: 0.9rem; margin-top: 12px; }
+        dd { margin: 2px 0 0; font-weight: 600; }
+        .legal-links {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        .legal-links a,
+        .legal-links .smh-consent-open {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            margin-right: 16px;
+            background: none;
+            border: 0;
+            padding: 0;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .legal-links a.smh-widerruf { color: #fff; border: 1.5px solid #fff; padding: 4px 10px; }
+        .legal-links a:hover,
+        .legal-links .smh-consent-open:hover { color: #fff; }
+        @media (max-width: 640px) {
+            body { padding: 16px 10px; }
+            .container { padding: 22px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Zurück zur Startseite</a>
+        <h1>Vertrag widerrufen</h1>
+        <p>Hier kannst du einen Vertrag widerrufen, den du über einen Stripe-Zahlungslink mit Janosch Brase geschlossen hast. Für Käufe über Digistore24 gilt der Widerrufsweg von Digistore24.</p>
+        <p>Zuerst trägst du deine Angaben ein. Danach siehst du sie noch einmal und bestätigst den Widerruf. Anschließend schicke ich dir sofort eine Bestätigung per E-Mail.</p>
+
+        <form id="widerruf-form" novalidate>
+            <div id="step-form">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required maxlength="120">
+
+                <label for="email">E-Mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" required maxlength="200">
+                <p class="hint">An diese Adresse geht die Eingangsbestätigung.</p>
+
+                <label for="product">Gekauftes Produkt</label>
+                <input id="product" name="product" type="text" required maxlength="200" placeholder="zum Beispiel persönlicher Bericht zum Abschalten-Test">
+
+                <label for="purchaseDate">Kaufdatum (optional)</label>
+                <input id="purchaseDate" name="purchaseDate" type="date">
+
+                <label for="reference">Bestell- oder Zahlungsreferenz (optional)</label>
+                <input id="reference" name="reference" type="text" maxlength="120">
+
+                <div class="hp" aria-hidden="true">
+                    <label for="website">Website</label>
+                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="actions">
+                    <button class="primary" type="submit">Weiter</button>
+                </div>
+            </div>
+
+            <div id="step-confirm" hidden>
+                <h2>Angaben prüfen</h2>
+                <p>Bitte prüfe deine Angaben. Mit „Widerruf bestätigen“ sendest du die Widerrufserklärung ab.</p>
+                <dl>
+                    <dt>Name</dt><dd id="show-name"></dd>
+                    <dt>E-Mail</dt><dd id="show-email"></dd>
+                    <dt>Gekauftes Produkt</dt><dd id="show-product"></dd>
+                    <dt>Kaufdatum</dt><dd id="show-date"></dd>
+                    <dt>Bestell- oder Zahlungsreferenz</dt><dd id="show-reference"></dd>
+                </dl>
+                <div class="actions">
+                    <button class="secondary" type="button" id="back">Angaben ändern</button>
+                    <button class="primary" type="button" id="confirm">Widerruf bestätigen</button>
+                </div>
+            </div>
+
+            <p class="error" id="form-error" hidden role="alert"></p>
+        </form>
+
+        <p class="hint">Die Angaben nutze ich nur, um deinen Widerruf zu bearbeiten und zu bestätigen. Mehr dazu steht in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+
+        <p class="legal-links">
+            <a href="/impressum">Impressum</a>
+            <a href="/datenschutz">Datenschutz</a>
+            <a href="/agb">AGB</a>
+            <a href="/cookie">Cookies</a>
+            <a class="smh-widerruf" href="/widerruf">Vertrag widerrufen</a>
+            <button type="button" class="smh-consent-open">Cookie-Einstellungen</button>
+        </p>
+    </div>
+    <script src="/widerruf.js"></script>
+</body>
+</html>
