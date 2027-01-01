@@ -49,6 +49,12 @@
     document.getElementById("show-reference").textContent = data.reference || "nicht angegeben";
   }
 
+  ["name", "email", "product", "purchaseDate", "reference"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", function () {
+      if (!errorEl.hidden) showError("");
+    });
+  });
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var data = collect();
