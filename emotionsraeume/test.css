@@ -43,6 +43,28 @@
   cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
 }
 .er-weiter { margin-top: 8px; }
+.er-intro h2 {
+  font-family: var(--font-head); font-weight: 500;
+  font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.05rem);
+  line-height: 1.25; margin: 0 0 14px;
+}
+.er-intro p { margin: 12px 0 0; }
+.er-intro ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.er-intro li {
+  background: #fff; border: 1px solid #D8D2C6; border-radius: 12px;
+  padding: 14px 16px; font-weight: 600;
+}
+.er-intro-frage {
+  margin-top: 18px !important;
+  font-family: var(--font-head); font-size: 1.45rem; color: var(--ink);
+}
+.er-tor h2 {
+  font-family: var(--font-head); font-weight: 500;
+  font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.05rem);
+  line-height: 1.25; margin: 0 0 18px;
+}
+.er-tor .btn { width: 100%; margin-top: 8px; }
+.er-tor .consent a { color: var(--accent-dark); }
 
 .er-result { max-width: 46rem; }
 .er-result h1 { margin: 8px 0 12px; }

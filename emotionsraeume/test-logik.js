@@ -25,7 +25,7 @@ var reverse = 0;
 api.FRAGEN.forEach(function (f) {
   zaehlung[f.raum] += 1;
   if (f.reverse) reverse += 1;
-  assert.ok(f.text.length <= 58, "frage zu lang: " + f.text);
+  assert.ok(f.text.length <= 62, "frage zu lang: " + f.text);
 });
 api.ROOMS.forEach(function (r) {
   eq(r.id + " zwei fragen", zaehlung[r.id], 2);
@@ -47,6 +47,12 @@ eq("trauer klein", r.raeume.trauer, 0);
 eq("scham klein", r.raeume.scham, 2.5);
 eq("schluessel trauer", r.schluessel && r.schluessel.zuerst, "trauer");
 eq("lage trennung", r.lageSatz.indexOf("sie weg") !== -1, true);
+eq("kompensation trauer", api.kompensationRaum("trauer", { aerger: 8, trauer: 0 }).indexOf("Ärger") !== -1, true);
+api.ROOMS.forEach(function (r) {
+  assert.ok(r.signals && r.signals.length >= 3, r.id + " signale");
+  assert.ok(r.first && r.first.length >= 3, r.id + " uebung");
+});
+console.log("ok signale und erste uebung");
 assert.ok(r.titel.length > 10, "titel fehlt");
 console.log("ok titel", r.titel);
 

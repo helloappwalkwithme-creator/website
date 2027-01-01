@@ -31,12 +31,12 @@
     {
       "@type": "Question",
       "name": "Was kostet der Test?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Der Test kostet nichts. Du bekommst das Ergebnis sofort, ohne Anmeldung." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Der Test kostet nichts. Die Auswertung siehst du, nachdem du deine E-Mail hinterlassen hast." }
     },
     {
       "@type": "Question",
       "name": "Werden die Antworten gespeichert?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Rechnung läuft in diesem Fenster. Es geht nichts an einen Server." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Die einzelnen Antworten bleiben im Browser. Für die Auswertung speichern wir Vorname, E-Mail, das Muster und die kleinsten Räume." }
     },
     {
       "@type": "Question",
@@ -77,14 +77,14 @@
     <div class="hero__bg"><div class="scene"></div></div>
     <div class="hero__shade"></div>
     <div class="wrap">
-      <span class="eyebrow rv-hero">Emotionsräume-Test · 3 Minuten</span>
-      <h1 class="rv-hero d1">Sie ist weg. Und du verstehst nicht, was eigentlich passiert ist.</h1>
-      <p class="lead">Vielleicht war es die Trennung. Vielleicht der Job, der Körper oder die Familie. Oft merkst du erst jetzt, was jahrelang keinen Platz hatte.</p>
+      <span class="eyebrow rv-hero" id="er-eyebrow">Emotionsräume-Test · 3 Minuten</span>
+      <h1 class="rv-hero d1" id="er-headline">Du trägst Verantwortung für alle. Und wo bist eigentlich du?</h1>
+      <p class="lead" id="er-subline">Wenn es nicht mehr weitergeht, nach einer Trennung, im Burnout oder wenn die Familie Abstand nimmt, zeigt der Test, welcher Raum bei dir zu klein geworden ist.</p>
       <div class="hero__actions" style="margin-top:28px">
         <button class="btn btn--primary" type="button" id="er-go">Test starten</button>
       </div>
       <p class="hero__note">22 kurze Fragen. Nur antippen. Danach siehst du dein Muster.</p>
-      <p class="hero__note">Keine Anmeldung. Deine Antworten bleiben in diesem Fenster und werden nicht gespeichert.</p>
+      <p class="hero__note">Die Auswertung siehst du, nachdem du deine E-Mail hinterlassen hast. Die einzelnen Antworten speichern wir nicht.</p>
     </div>
   </section>
 
@@ -109,6 +109,7 @@
       </ul>
       <h1 id="er-titel">Dein Muster</h1>
       <p id="er-lead"></p>
+      <p class="er-hinweis" id="er-mailhinweis" hidden></p>
       <div class="er-bloecke">
         <article class="er-block">
           <h2>Wie du das gehalten hast</h2>
@@ -140,11 +141,11 @@
       <div class="faq rv">
         <details>
           <summary>Was kostet der Test?</summary>
-          <p>Der Test kostet nichts. Du bekommst das Ergebnis sofort, ohne Anmeldung.</p>
+          <p>Der Test kostet nichts. Die Auswertung siehst du, nachdem du deine E-Mail hinterlassen hast.</p>
         </details>
         <details>
           <summary>Werden die Antworten gespeichert?</summary>
-          <p>Nein. Die Rechnung läuft in diesem Fenster. Es geht nichts an einen Server.</p>
+          <p>Die einzelnen Antworten bleiben in diesem Fenster. Wenn du die Auswertung anforderst, speichern wir Vorname, E-Mail, das Muster und die kleinsten Räume und schicken dir das Ergebnis.</p>
         </details>
         <details>
           <summary>Ist das eine Diagnose?</summary>
@@ -180,6 +181,7 @@
   </div>
 </footer>
 <script src="/site.js"></script>
+<script src="/emotionsraeume/config.js"></script>
 <script src="/emotionsraeume/test.js"></script>
 </body>
 </html>

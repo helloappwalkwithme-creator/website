@@ -78,8 +78,8 @@
   <section class="sec sec--paper sec--tight" id="emotionsraeume-home">
     <div class="wrap" style="max-width:760px">
       <span class="eyebrow">Emotionsräume-Test</span>
-      <h2 style="margin-bottom:12px">Sie ist weg. Und du verstehst nicht, was passiert ist.</h2>
-      <p>22 kurze Fragen. Danach siehst du, welche Räume lange zu waren und was als Nächstes hilft.</p>
+      <h2 style="margin-bottom:12px" id="home-er-headline">Du trägst Verantwortung für alle. Und wo bist eigentlich du?</h2>
+      <p id="home-er-subline">Wenn es nicht mehr weitergeht, zeigt der Test, welcher Raum bei dir zu klein geworden ist.</p>
       <div class="btn-row"><a class="btn btn--primary" href="/emotionsraeume">Test starten</a></div>
     </div>
   </section>
@@ -356,7 +356,17 @@
     <p class="ftr__fine">Das hier ersetzt keinen Arzt. Es geht um dein Verhalten im Alltag.</p>
   </div>
 </footer>
+<script src="emotionsraeume/config.js"></script>
 <script src="site.js"></script>
+<script>
+(function () {
+  var copy = window.EMOTIONSRAEUME_COPY || {};
+  var h = document.getElementById("home-er-headline");
+  var s = document.getElementById("home-er-subline");
+  if (h && copy.headline) h.textContent = copy.headline;
+  if (s && copy.subline) s.textContent = copy.subline;
+})();
+</script>
 <script src="notify.js"></script>
 <script src="session-form.js"></script>
 </body>
